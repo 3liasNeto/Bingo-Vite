@@ -14,7 +14,7 @@ export function AuthLayout() {
           backgroundImage: "url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=2070')",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/90 to-primary/60 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-main-gradient opacity-95 backdrop-blur-sm" />
         <div className="relative z-10 flex flex-col justify-between p-12 text-white">
           <div>
             <div className="flex items-center gap-3 mb-8">

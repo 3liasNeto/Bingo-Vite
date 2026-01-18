@@ -33,22 +33,22 @@ export function AppLayout() {
       <motion.aside
         initial={{ x: -280 }}
         animate={{ x: 0 }}
-        className="w-[240px] border-r bg-card flex flex-col"
+        className="w-[240px] border-r border-sidebar-border bg-sidebar flex flex-col"
       >
         {/* Logo */}
-        <div className="h-16 flex items-center px-6 border-b">
+        <div className="h-16 flex items-center px-6 border-b border-sidebar-border">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">RB</span>
+            <div className="w-8 h-8 rounded-lg bg-sidebar-primary flex items-center justify-center">
+              <span className="text-sidebar-primary-foreground font-bold text-sm">RB</span>
             </div>
-            <span className="font-semibold text-lg">Rain Bird</span>
+            <span className="font-semibold text-lg text-sidebar-foreground">Rain Bird</span>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4 scrollbar-thin">
           <div className="space-y-1">
-            <div className="text-xs font-medium text-muted-foreground px-3 mb-2">
+            <div className="text-xs font-medium text-sidebar-foreground/60 px-3 mb-2">
               Menu
             </div>
             {navigation
@@ -62,8 +62,8 @@ export function AppLayout() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors",
                         isActive
-                          ? "bg-primary/10 text-primary font-medium"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                          ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium"
+                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                       )}
                     >
                       <item.icon className="w-4 h-4" />
@@ -74,10 +74,10 @@ export function AppLayout() {
               })}
           </div>
 
-          <Separator className="my-4" />
+          <Separator className="my-4 bg-sidebar-border" />
 
           <div className="space-y-1">
-            <div className="text-xs font-medium text-muted-foreground px-3 mb-2">
+            <div className="text-xs font-medium text-sidebar-foreground/60 px-3 mb-2">
               Support
             </div>
             {navigation
@@ -91,8 +91,8 @@ export function AppLayout() {
                       className={cn(
                         "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors",
                         isActive
-                          ? "bg-primary/10 text-primary font-medium"
-                          : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                          ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium"
+                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                       )}
                     >
                       <item.icon className="w-4 h-4" />
@@ -105,20 +105,20 @@ export function AppLayout() {
         </nav>
 
         {/* User */}
-        <div className="border-t p-4">
+        <div className="border-t border-sidebar-border p-4">
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+              <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground text-xs">
                 EN
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">User</p>
-              <p className="text-xs text-muted-foreground truncate">
+              <p className="text-sm font-medium truncate text-sidebar-foreground">User</p>
+              <p className="text-xs text-sidebar-foreground/60 truncate">
                 user@rainbird.com
               </p>
             </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
+            <Button variant="ghost" size="icon" className="h-8 w-8 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
               <Settings className="h-4 w-4" />
             </Button>
           </div>

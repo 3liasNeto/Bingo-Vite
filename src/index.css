@@ -2,78 +2,208 @@
 @tailwind components;
 @tailwind utilities;
 
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary-50: var(--primary-50);
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  --color-primary-900: var(--primary-900);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+
+  --width-sidebar: 240px;
+  --width-sidebar-icon: 60px;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-shake: shake 0.82s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
 @layer base {
   :root {
-    /* Rain Bird Brasil Green Theme - Inspired by Linear/Jira */
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Custom Green Theme - Rain Bird Brasil */
+    --sidebar-width: 240px;
+    --main-gradient: linear-gradient(
+      100deg,
+      rgba(44, 189, 132, 1) 0%,
+      rgba(25, 150, 101, 1) 46%,
+      rgba(0, 100, 57, 1) 100%
+    );
 
-    /* Primary: Rain Bird Green */
-    --primary: 158 64% 35%;
-    --primary-foreground: 0 0% 98%;
+    /* Primary Green Scale */
+    --primary-50: #b8ddce;
+    --primary-100: #a3d4c0;
+    --primary-200: #7ac1a5;
+    --primary-300: #52ad89;
+    --primary-400: #299a6d;
+    --primary-500: #008751;
+    --primary-600: #007144;
+    --primary-700: #005c37;
+    --primary-800: #00462a;
+    --primary-900: #00311d;
+    --primary: #008751;
+    --primary-foreground: #ffffff;
 
-    /* Secondary */
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Base Colors */
+    --background: #f6fffb;
+    --foreground: #0e2018;
+
+    /* Card & Popover */
+    --card: #ffffff;
+    --card-foreground: #0e2018;
+    --popover: #ffffff;
+    --popover-foreground: #0e2018;
+
+    /* Secondary & Accent */
+    --secondary: #e1faf0;
+    --secondary-foreground: #0e2018;
+    --accent: #d3f6ea;
+    --accent-foreground: #0e2018;
 
     /* Muted */
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    /* Accent */
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: #eaf7f1;
+    --muted-foreground: #2b4b3c;
 
     /* Destructive */
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
 
     /* Borders & Inputs */
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 158 64% 35%;
+    --border: #d7efe4;
+    --input: #eaf7f1;
+    --ring: #68d3a7;
+
+    /* Sidebar - Primary Green in Light Mode */
+    --sidebar: #008751;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #ffffff;
+    --sidebar-primary-foreground: #008751;
+    --sidebar-accent: #21a06a;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #007346;
+    --sidebar-ring: #9be9cd;
+
+    /* Charts */
+    --chart-1: #66d19e;
+    --chart-2: #3cb371;
+    --chart-3: #ffc107;
+    --chart-4: #3f51b5;
+    --chart-5: #9c27b0;
+
+    /* Typography */
+    --font-sans: "Inter", sans-serif;
+    --font-serif: "Roboto Serif", serif;
+    --font-mono: "JetBrains Mono", monospace;
 
     /* Radius */
     --radius: 0.5rem;
   }
 
   .dark {
-    /* Dark mode - Linear inspired */
-    --background: 222.2 84% 4.9%;
-    --foreground: 0 0% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 0 0% 98%;
+    /* Dark Mode Theme */
+    --background: #0a1511;
+    --foreground: #eefff7;
 
-    /* Primary: Rain Bird Green */
-    --primary: 158 64% 45%;
-    --primary-foreground: 222.2 84% 4.9%;
+    --card: #0e241c;
+    --card-foreground: #eefff7;
+    --popover: #0e241c;
+    --popover-foreground: #eefff7;
 
-    /* Secondary */
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 0 0% 98%;
+    /* Primary Scale (same as light) */
+    --primary-50: #b8ddce;
+    --primary-100: #a3d4c0;
+    --primary-200: #7ac1a5;
+    --primary-300: #52ad89;
+    --primary-400: #299a6d;
+    --primary-500: #008751;
+    --primary-600: #007144;
+    --primary-700: #005c37;
+    --primary-800: #00462a;
+    --primary-900: #00311d;
+    --primary: #008751;
+    --primary-foreground: #ffffff;
+
+    /* Secondary & Accent */
+    --secondary: #0f4d38;
+    --secondary-foreground: #eefff7;
+    --accent: #125c42;
+    --accent-foreground: #d2f7e7;
 
     /* Muted */
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    /* Accent */
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 0 0% 98%;
+    --muted: #114632;
+    --muted-foreground: #b9e7d2;
 
     /* Destructive */
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
 
     /* Borders & Inputs */
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 158 64% 45%;
+    --border: #144033;
+    --input: #0f2e24;
+    --ring: #68d3a7;
+
+    /* Sidebar - Dark Background */
+    --sidebar: #0f2e24;
+    --sidebar-foreground: #effff7;
+    --sidebar-primary: #008751;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #17543f;
+    --sidebar-accent-foreground: #effff7;
+    --sidebar-border: #164536;
+    --sidebar-ring: #68d3a7;
+
+    /* Charts */
+    --chart-1: #2ecc71;
+    --chart-2: #4caf50;
+    --chart-3: #ffd700;
+    --chart-4: #7986cb;
+    --chart-5: #c67cdb;
+
+    --radius: 0.5rem;
   }
 }
 
@@ -81,9 +211,11 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: var(--font-sans);
   }
 }
 
@@ -95,14 +227,47 @@
   }
 
   .scrollbar-thin::-webkit-scrollbar-track {
-    @apply bg-transparent;
+    background: transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-border rounded-full;
+    background: var(--border);
+    border-radius: 9999px;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/30;
+    background: color-mix(in srgb, var(--muted-foreground) 30%, transparent);
+  }
+
+  /* Gradient utility */
+  .bg-main-gradient {
+    background: var(--main-gradient);
+  }
+}
+
+/* Animations */
+@layer utilities {
+  @keyframes shake {
+    10%,
+    90% {
+      transform: translate3d(-1px, 0, 0);
+    }
+    20%,
+    80% {
+      transform: translate3d(2px, 0, 0);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translate3d(-4px, 0, 0);
+    }
+    40%,
+    60% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+
+  .animate-shake {
+    animation: var(--animate-shake);
   }
 }
