@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Ball from './components/ball-style';
 import "./index.css"
 import History from './components/history';
